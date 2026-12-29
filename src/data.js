@@ -418,8 +418,43 @@ export const products = [
     dosage: 'Har kuni 1 okusdan',
     who: 'Kattalar',
     rating: 4.6,
-  }
+  },
+  {
+    id: 23,
+    name: 'Bifimax',
+    cat: 'Hazm salomatligi',
+    price: 85000,
+    kind: 'box',
+    tone: '#a1c96a',
+    label: 'BIFIMAX',
+    image: '/images/product/bifimax3d.png',
+    gallery: ['/images/product/bifimax3d.png'],
+    doc: '/images/product/bifimax-NEW.pdf',
+    description: 'Bifimax mahsuloti haqidagi ma’lumotlar ilova qilingan hujjatda keltirilgan.',
+    short: 'Bifimax mahsuloti.', benefits: [], ingredients: [], dosage: 'Hujjatga qarang', who: 'Hujjatga qarang', rating: 4.6,
+  },
+  {
+    id: 24,
+    name: 'Bifimax Baby', cat: 'Bolalar salomatligi', price: 85000, kind: 'box', tone: '#f3b255', label: 'BIFIMAX BABY',
+    image: '/images/product/bifimax-baby3d.png', gallery: ['/images/product/bifimax-baby3d.png'], doc: '/images/product/bifimax-baby-NEW.pdf',
+    description: 'Bifimax Baby mahsuloti haqidagi ma’lumotlar ilova qilingan hujjatda keltirilgan.', short: 'Bifimax Baby mahsuloti.', benefits: [], ingredients: [], dosage: 'Hujjatga qarang', who: 'Hujjatga qarang', rating: 4.6,
+  },
+  ...[
+    ['AVERIN', 'AVERINbox3d.png', 'AVERIN.pdf'], ['Aksioma', 'Aksiomabox3d.png', 'Aksioma.pdf'], ['Bebello', 'bebello.jpg', 'BEBELLO.pdf'],
+    ['Colimor', 'COLIMORbox3d.png', 'COLIMOR.pdf'], ['Kidzo', 'KIDZObox3d.png', 'KIDZO.pdf'], ['Lasepta', 'laseptabox3d.png', 'LASEPTA.pdf'],
+    ['Lorex', 'Lorex 3D.png', 'LOREX.pdf'], ['Limora', 'Limora.png', 'Limora.pdf'], ['Tavrimed', 'taurimed.jpg', 'TAVRIMED.pdf'],
+    ['Vitaplex S.B', 'vitapleks.jpg', 'VITAPLEXS.B.pdf'], ['Vitazza', 'VITAZZA 3D.png', 'VITAZZA.pdf'], ['Vita Mio Kids', 'vitamio.jpg', 'Vita Mio Kids.pdf'],
+  ].map(([name, image, doc], index) => ({
+    id: 25 + index, name, cat: 'Oziq-ovqat qo‘shimchalari', price: 85000, kind: 'box', tone: '#7db5f7', label: name.toUpperCase(),
+    image: `/images/product/${image}`, gallery: [`/images/product/${image}`], doc: `/images/product/${doc}`,
+    description: `${name} mahsuloti haqidagi ma’lumotlar ilova qilingan hujjatda keltirilgan.`, short: `${name} mahsuloti.`,
+    benefits: [], ingredients: [], dosage: 'Hujjatga qarang', who: 'Hujjatga qarang', rating: 4.6,
+  })),
+
 ]
+
+
+
 
 export const cats = [
   ['Vitaminlar', '#4fb3d9', '#e7f3fb', '🍃'],

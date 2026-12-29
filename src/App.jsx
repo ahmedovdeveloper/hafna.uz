@@ -28,6 +28,8 @@ const normalizeImageUrl = (value) => {
   return url
 }
 
+const isPdfDocument = (value) => /\.pdf(?:$|[?#])/i.test(String(value || ''))
+
 const copy = {
   ru: {
     nav: { home: 'Главная', products: 'Каталог', about: 'О нас', contact: 'Контакты' },
@@ -154,7 +156,7 @@ function SiteHeader({ lang, setLang }) {
       <div className="rounded-[28px] border border-slate-200 bg-white/80 px-4 py-3 shadow-[0_18px_45px_rgba(15,23,42,0.08)] backdrop-blur-sm">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <img src="/images/product/logo_hafna.png" alt="HAFNA logo" className="h-10 w-auto object-contain sm:h-12" />
+            <img src="/images/product/logo_hafna.png" alt="Логотип HAFNA" className="h-10 w-auto object-contain sm:h-12" />
           </div>
 
           <nav className="hidden items-center gap-2 lg:flex">
@@ -209,7 +211,7 @@ function SiteHeader({ lang, setLang }) {
 
             <button
               type="button"
-              aria-label="Open menu"
+              aria-label={lang === 'ru' ? 'Открыть меню' : 'Menyuni ochish'}
               onClick={() => setOpen((value) => !value)}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700"
             >
@@ -252,16 +254,16 @@ function Footer({ lang }) {
     : 'HAFNA Healthcare ning sog‘liq va qarishni yengillash vositalari hamda biologik faol qo‘shimchalari.'
 
   const links = [
-    { title: copy[lang].nav.products, items: ['Vitamins', 'Immunity', 'Women'] },
-    { title: copy[lang].nav.about, items: ['About', 'Quality', 'Partners'] },
-    { title: copy[lang].nav.contact, items: ['Phone', 'Email', 'Web'] },
+    { title: copy[lang].nav.products, items: lang === 'ru' ? ['Витамины', 'Иммунитет', 'Женское здоровье'] : ['Vitaminlar', 'Immunitet', 'Ayollar salomatligi'] },
+    { title: copy[lang].nav.about, items: lang === 'ru' ? ['О компании', 'Качество', 'Партнёры'] : ['Kompaniya haqida', 'Sifat', 'Hamkorlar'] },
+    { title: copy[lang].nav.contact, items: lang === 'ru' ? ['Телефон', 'Электронная почта', 'Сайт'] : ['Telefon', 'Elektron pochta', 'Veb-sayt'] },
   ]
 
   return (
     <footer className="mx-auto mt-12 max-w-[1280px] border-t border-slate-200 px-4 pb-8 pt-8">
       <div className="grid gap-8 md:grid-cols-5">
         <div className="md:col-span-1">
-          <img src="/images/product/logo_hafna.png" alt="HAFNA logo" className="h-12 w-auto object-contain" />
+          <img src="/images/product/logo_hafna.png" alt="Логотип HAFNA" className="h-12 w-auto object-contain" />
           <p className="mt-4 max-w-[220px] text-sm leading-6 text-slate-500">
             {footerText}
           </p>
@@ -329,7 +331,7 @@ function ProductCard({ product }) {
           <h3 className="text-[15px] font-bold text-slate-800">{product.name}</h3>
           <p className="mt-1 text-[11px] uppercase tracking-[0.12em] text-slate-500">{product.cat}</p>
         </div>
-        <button className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700 transition hover:bg-slate-100" aria-label={`Add ${product.name}`}>
+        <button className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700 transition hover:bg-slate-100" aria-label={`${product.name} qo‘shish`}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4">
             <path d="M3 4h3l2.5 11h9L20 7H7" strokeLinecap="round" strokeLinejoin="round" />
             <circle cx="10" cy="18" r="1.2" fill="currentColor" stroke="none" />
@@ -386,7 +388,7 @@ function HomePage({ lang, setLang }) {
 
             <div className="relative">
               <div className="relative h-[420px] overflow-hidden rounded-[28px] border border-slate-200 bg-[radial-gradient(circle_at_top,_rgba(59,130,246,0.18),_transparent_30%),linear-gradient(135deg,#eff6ff,#edf2f7)] shadow-[0_24px_60px_rgba(15,23,42,0.1)]">
-                <img src="/images/product/fortesango.jpg" alt="product" className="h-full w-full object-cover opacity-95" />
+                <img src="/images/product/fortesango.jpg" alt="Товар" className="h-full w-full object-cover opacity-95" />
               </div>
             </div>
           </div>
@@ -634,7 +636,7 @@ function ProductDetailPage({ lang, setLang }) {
         <div className="mb-6 flex items-center justify-between">
           <Link to="/products" className="text-sm font-bold uppercase tracking-[0.14em] text-slate-600">← {text.back}</Link>
           <span className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-700">
-            {product.badge || 'New'}
+            {product.badge || (lang === 'ru' ? 'Новый' : 'Yangi')}
           </span>
         </div>
 
@@ -687,8 +689,8 @@ function ProductDetailPage({ lang, setLang }) {
             <div className="grid gap-6 md:grid-cols-[1fr_1.2fr] md:items-center">
               <div>
                 <div className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">{text.documentation}</div>
-                <h2 className="mt-3 text-2xl font-black uppercase tracking-[-0.06em] text-slate-900">Official product information</h2>
-                <p className="mt-3 text-sm leading-6 text-slate-600">The detailed instructions and composition are available in the official document for this product.</p>
+                <h2 className="mt-3 text-2xl font-black uppercase tracking-[-0.06em] text-slate-900">{lang === 'ru' ? 'Об продукте' : 'Mahsulot haqida'}</h2>
+                <p className="mt-3 text-sm leading-6 text-slate-600">{lang === 'ru' ? 'Подробная инструкция и состав представлены в официальной документации продукта.' : 'Batafsil yo‘riqnoma va tarkib mahsulotning rasmiy hujjatida keltirilgan.'}</p>
               </div>
               <button
                 type="button"
@@ -698,7 +700,16 @@ function ProductDetailPage({ lang, setLang }) {
                 }}
                 className="overflow-hidden rounded-[20px] border border-slate-200 bg-white text-left"
               >
-                <img src={normalizeImageUrl(product.doc)} alt={`${product.name} documentation`} className="h-[260px] w-full object-cover transition hover:scale-[1.02]" />
+                {isPdfDocument(product.doc) ? (
+                  <object
+                    data={`${normalizeImageUrl(product.doc)}#toolbar=0&navpanes=0&scrollbar=0`}
+                    type="application/pdf"
+                    aria-label={`${product.name} hujjati`}
+                    className="pointer-events-none h-[260px] w-full bg-white"
+                  />
+                ) : (
+                  <img src={normalizeImageUrl(product.doc)} alt={`${product.name} documentation`} className="h-[260px] w-full object-cover transition hover:scale-[1.02]" />
+                )}
               </button>
             </div>
           </div>
@@ -711,19 +722,27 @@ function ProductDetailPage({ lang, setLang }) {
             <div className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
               <div className="text-sm font-bold uppercase tracking-[0.14em] text-slate-700">{text.documentation}</div>
               <div className="flex items-center gap-2">
-                <button type="button" onClick={() => setZoom((value) => Math.max(1, Number((value - 0.3).toFixed(1))))} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-lg text-slate-700">−</button>
-                <button type="button" onClick={() => setZoom((value) => Number((value + 0.3).toFixed(1)))} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-lg text-slate-700">＋</button>
-                <button type="button" onClick={() => setDocOpen(false)} className="rounded-full bg-slate-900 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white">Close</button>
+                {!isPdfDocument(product.doc) && <>
+                  <button type="button" onClick={() => setZoom((value) => Math.max(1, Number((value - 0.3).toFixed(1))))} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-lg text-slate-700">−</button>
+                  <button type="button" onClick={() => setZoom((value) => Number((value + 0.3).toFixed(1)))} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-lg text-slate-700">＋</button>
+                </>}
+                <button type="button" onClick={() => setDocOpen(false)} className="rounded-full bg-slate-900 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white">{lang === 'ru' ? 'Закрыть' : 'Yopish'}</button>
               </div>
             </div>
 
             <div className="flex max-h-[82vh] items-center justify-center overflow-auto bg-slate-100 p-4">
-              <img
-                src={normalizeImageUrl(product.doc)}
-                alt={`${product.name} documentation`}
-                style={{ transform: `scale(${zoom})`, transformOrigin: 'center center' }}
-                className="max-h-[74vh] w-auto max-w-full rounded-[16px] object-contain transition-transform duration-200"
-              />
+              {isPdfDocument(product.doc) ? (
+                <object data={`${normalizeImageUrl(product.doc)}#toolbar=1&navpanes=0`} type="application/pdf" title={`${product.name} documentation`} className="h-[78vh] w-full rounded-[16px] bg-white">
+                  <a href={normalizeImageUrl(product.doc)} target="_blank" rel="noreferrer" className="flex h-full items-center justify-center text-sm font-bold text-blue-700 underline">{lang === 'ru' ? 'Открыть документацию' : 'Hujjatni ochish'}</a>
+                </object>
+              ) : (
+                <img
+                  src={normalizeImageUrl(product.doc)}
+                  alt={`${product.name} documentation`}
+                  style={{ transform: `scale(${zoom})`, transformOrigin: 'center center' }}
+                  className="max-h-[74vh] w-auto max-w-full rounded-[16px] object-contain transition-transform duration-200"
+                />
+              )}
             </div>
           </div>
         </div>
