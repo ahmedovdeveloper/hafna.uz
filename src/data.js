@@ -445,7 +445,7 @@ export const products = [
     ['Lorex', 'Lorex 3D.png', 'LOREX.pdf'], ['Limora', 'Limora.png', 'Limora.pdf'], ['Tavrimed', 'taurimed.jpg', 'TAVRIMED.pdf'],
     ['Vitaplex S.B', 'vitapleks.jpg', 'VITAPLEXS.B.pdf'], ['Vitazza', 'VITAZZA 3D.png', 'VITAZZA.pdf'], ['Vita Mio Kids', 'vitamio.jpg', 'Vita Mio Kids.pdf'],
   ].map(([name, image, doc], index) => ({
-    id: 25 + index, name, cat: name === 'Lorex' ? 'Biologik faol qoshimcha ' : 'Oziq-ovqat qo‘shimchalari', price: 85000, kind: 'box', tone: '#7db5f7', label: name.toUpperCase(),
+    id: 25 + index, name, cat: name === 'Lorex' ? 'Biologik faol qoshimcha ' : 'Biologik faol qoshimcha', price: 85000, kind: 'box', tone: '#7db5f7', label: name.toUpperCase(),
     image: `/images/product/${image}`, gallery: [`/images/product/${image}`], doc: `/images/product/${doc}`,
     description: `${name} mahsuloti haqidagi ma’lumotlar ilova qilingan hujjatda keltirilgan.`, short: `${name} mahsuloti.`,
     benefits: [], ingredients: [], dosage: 'Hujjatga qarang', who: 'Hujjatga qarang', rating: 4.6,
@@ -462,7 +462,7 @@ export const cats = [
   ['Ayol g‘amxo‘rligi', '#e0679a', '#fdeaf2', '🌸'],
   ['Bolalar parvarishi', '#f0a640', '#fff1dc', '🧸'],
   ['Dermo kosmetika', '#4caf70', '#e8f6ec', '🌿'],
-  ['Oziq-ovqat qo‘shimchalari', '#8a74d6', '#efeafb', '💊'],
+  ['Biologik faol qoshimcha', '#8a74d6', '#efeafb', '💊'],
   ['Biologik faol qoshimcha ', '#f39db4', '#fff0f5', '🌿'],
 ]
 
